@@ -6,6 +6,39 @@
 ## 1. 简介 (Introduction)
 **PrintFitThreadTools** 是一款为 Fusion 360 开发的辅助插件。主要用于处理 McMaster-Carr 或其他渠道导入的标准件模型（如螺栓、螺母、轴承、齿轮等）。该插件能够根据设定的 3D 打印公差，自动生成相应的容纳底座、布尔切割刀具或补偿副本。
 
+
+## 我的贡献边界
+
+**需求来自我自己的实际痛点，功能设计与公差策略由我主导，代码实现由 AI 辅助。**
+
+### 起因
+
+在 3D 打印小尺寸标准件（螺母、螺栓这类）时，打印出来的孔和轴总是配不上——因为打印公差、材料收缩、以及不同机型的精度差异。每次都要手动去改模型尺寸，改完还不一定对。这个工具是为了少做这件事。
+
+### 三个关键判断
+
+1. **不改原零件，围绕它生成适配件**
+   直接缩放螺栓螺母会改变螺距和配合面，越改越错。所以方案是保持标准件不动，生成**容纳底座、布尔切割刀具或补偿副本**，让打印件去适配它。
+
+2. **按几何类型选补偿策略，不是一刀切**
+   三种策略对应不同几何：**径向缩放**（保持 Z 轴尺寸，仅 XY 方向缩放——螺纹必须这样，否则螺距变了）、**等向补偿**、**刀具生成**。选哪种取决于零件类型。
+
+3. **在 Fusion 360 里做，不在切片软件里补**
+   公差补偿放在建模工具里完成，因为那里有完整的几何信息（特征、曲面、轴线）；切片软件只能看到网格，做不了基于特征的补偿。
+
+### 其他设计
+
+插件在 Fusion 360 中的入口与交互流程、McMaster-Carr 等来源的零件导入处理、三种策略的参数边界与默认值、版本迭代（当前 1.1.3）。
+
+### AI 辅助
+
+上述设计的代码实现（Fusion 360 API 调用）、几何算法实现、文档撰写与中英对照翻译。
+
+---
+
+
+---
+
 **PrintFitThreadTools** is an add-in for Fusion 360. It is mainly used to process standard part models (e.g., bolts, nuts, bearings, gears) imported from McMaster-Carr or other sources. The add-in automatically generates corresponding bases, boolean cutters, or compensated copies based on specified 3D printing tolerances.
 
 ![总览 (Overview)](docs/images/overview.png)
